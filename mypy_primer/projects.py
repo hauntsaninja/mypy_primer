@@ -1458,14 +1458,6 @@ def get_projects() -> list[Project]:
             cost={"mypy": 14, "ty": 1},
         ),
         Project(
-            location="https://github.com/yurijmikhalevich/rclip",
-            mypy_cmd="{mypy} {paths} --explicit-package-bases",
-            pyright_cmd="{pyright} {paths}",
-            paths=["rclip"],
-            deps=["numpy", "types-Pillow", "requests", "types-tqdm"],
-            cost={"mypy": 27, "ty": 1},
-        ),
-        Project(
             location="https://github.com/psycopg/psycopg",
             mypy_cmd="{mypy}",
             pyright_cmd="{pyright}",
