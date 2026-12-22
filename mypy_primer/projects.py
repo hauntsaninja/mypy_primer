@@ -402,9 +402,7 @@ def get_projects() -> list[Project]:
                 "responses",
                 "time-machine",
             ],
-            # TODO: the plugin here is a little involved and might only work on linux
-            # figure out what it would take to make it actually work
-            # needs_mypy_plugins=True,
+            needs_mypy_plugins=True,
             expected_success=("mypy",),
             cost={"pyright": 60, "mypy": 173, "ty": 10},
         ),
