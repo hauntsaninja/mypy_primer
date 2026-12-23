@@ -556,7 +556,16 @@ def get_projects() -> list[Project]:
             mypy_cmd="{mypy} {paths}",
             pyright_cmd="{pyright} {paths}",
             paths=["yarl", "tests"],
-            deps=["idna", "multidict", "propcache", "pytest", "hypothesis", "pytest-codspeed"],
+            deps=[
+                "idna",
+                "multidict",
+                "propcache",
+                "pytest",
+                "hypothesis",
+                "pytest-codspeed",
+                "types-setuptools",
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
+            ],
             expected_success=("mypy",),
             cost={"mypy": 25, "ty": 1},
         ),
@@ -1025,7 +1034,7 @@ def get_projects() -> list[Project]:
                 "attrs",
                 "types-six",
                 "types-setuptools",
-                "setuptools",  # For distutils --> setuptools._distutils alias
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
                 "types-docutils",
                 "types-PyYAML",
                 "types-protobuf",
