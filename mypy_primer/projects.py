@@ -141,6 +141,19 @@ def get_projects() -> list[Project]:
             cost={"mypy": 47, "ty": 3},
         ),
         Project(
+            location="https://github.com/numpy/numpy",
+            # Skip NumPy in mypy primer runs. It added over nine minutes in a benchmark.
+            mypy_cmd=None,
+            # Skip NumPy in Pyright primer runs. It added at least fourteen minutes in a benchmark.
+            pyright_cmd=None,
+            # Exclude the typing-test fixtures, which include intentionally invalid inputs.
+            ty_cmd="{ty} check {paths} --exclude numpy/typing/tests/data",
+            pyrefly_cmd=None,
+            paths=["numpy"],
+            deps=["charset-normalizer", "hypothesis", "pytest"],
+            min_python_version=(3, 12),
+        ),
+        Project(
             location="https://github.com/pandas-dev/pandas",
             mypy_cmd="{mypy} {paths}",
             pyright_cmd="{pyright} {paths}",
@@ -202,6 +215,7 @@ def get_projects() -> list[Project]:
                 "snowballstemmer",
                 "requests",
                 "pytest",
+                "types-Pygments",
             ],
             cost={"mypy": 125, "ty": 3},
         ),
@@ -389,9 +403,7 @@ def get_projects() -> list[Project]:
                 "responses",
                 "time-machine",
             ],
-            # TODO: the plugin here is a little involved and might only work on linux
-            # figure out what it would take to make it actually work
-            # needs_mypy_plugins=True,
+            needs_mypy_plugins=True,
             expected_success=("mypy",),
             cost={"pyright": 60, "mypy": 173, "ty": 10},
         ),
@@ -409,6 +421,7 @@ def get_projects() -> list[Project]:
             location="https://github.com/wemake-services/django-modern-rest",
             mypy_cmd="{mypy} {paths}",
             pyright_cmd="{pyright}",
+            pyrefly_cmd="{pyrefly} check {paths}",
             paths=["dmr"],
             deps=[
                 "django-stubs",
@@ -419,7 +432,7 @@ def get_projects() -> list[Project]:
                 "polyfactory",
                 "redis",
             ],
-            expected_success=("mypy", "pyright"),
+            expected_success=("mypy", "pyright", "pyrefly"),
             cost={"mypy": 6, "pyright": 6},
         ),
         Project(
@@ -1194,7 +1207,15 @@ def get_projects() -> list[Project]:
             pyright_cmd=None,
             paths=["django-stubs"],
             install_cmd="{install} . ./ext",
-            deps=["asgiref", "django-stubs-ext", "django", "redis", "tomli", "types-PyYAML"],
+            deps=[
+                "asgiref",
+                "django-stubs-ext",
+                "django",
+                "psycopg2-binary",
+                "redis",
+                "tomli",
+                "types-PyYAML",
+            ],
             needs_mypy_plugins=True,
             expected_success=("mypy",),
             cost={"mypy": 32, "ty": 3},
@@ -1366,10 +1387,10 @@ def get_projects() -> list[Project]:
         ),
         Project(
             location="https://github.com/common-workflow-language/schema_salad",
-            mypy_cmd="MYPYPATH=$MYPYPATH:mypy-stubs {mypy} schema_salad",
+            mypy_cmd="MYPYPATH=$MYPYPATH:mypy-stubs {mypy} src/schema_salad",
             pyright_cmd=None,
-            install_cmd="{install} $(grep -v mypy mypy-requirements.txt) -r requirements.txt",
-            deps=["pytest", "setuptools"],
+            install_cmd="{install} '.[pycodegen]'",
+            deps=["objgraph", "pytest", "setuptools", "types-dataclasses", "types-requests"],
             expected_success=("mypy",),
             cost={"mypy": 33, "ty": 1},
             supported_platforms=["linux", "darwin"],
@@ -1443,14 +1464,6 @@ def get_projects() -> list[Project]:
             deps=["types-docutils"],
             expected_success=("pyright",),
             cost={"mypy": 14, "ty": 1},
-        ),
-        Project(
-            location="https://github.com/yurijmikhalevich/rclip",
-            mypy_cmd="{mypy} {paths} --explicit-package-bases",
-            pyright_cmd="{pyright} {paths}",
-            paths=["rclip"],
-            deps=["numpy", "types-Pillow", "requests", "types-tqdm"],
-            cost={"mypy": 27, "ty": 1},
         ),
         Project(
             location="https://github.com/psycopg/psycopg",
@@ -2035,6 +2048,46 @@ def get_projects() -> list[Project]:
             deps=["pytest"],
             expected_success=("pyright",),
             min_python_version=(3, 13),
+        ),
+        Project(
+            location="https://github.com/cvxpy/cvxpy",
+            mypy_cmd="{mypy} --ignore-missing-imports --exclude=cvxpy/tests {paths}",
+            pyright_cmd="{pyright} {paths}",
+            paths=["cvxpy"],
+            deps=["numpy", "scipy-stubs"],
+            expected_success=("pyright",),
+        ),
+        Project(
+            location="https://github.com/pymc-devs/pytensor",
+            mypy_cmd="{mypy} {paths}",
+            pyright_cmd="{pyright} {paths}",
+            paths=["pytensor"],
+            deps=["numpy", "scipy-stubs"],
+        ),
+        Project(
+            location="https://github.com/python-jsonschema/jsonschema",
+            # Note that mypy excludes jsonschema/benchmarks through configuration
+            mypy_cmd="{mypy} {paths}",
+            pyright_cmd="{pyright} {paths}",
+            paths=["jsonschema"],
+            deps=[
+                "attrs",
+                "hypothesis",
+                "jsonpath-ng",
+                "jsonschema-specifications",
+                "pyperf",
+                "referencing",
+                "rpds-py",
+            ],
+            min_python_version=(3, 12),
+        ),
+        Project(
+            location="https://github.com/python-attrs/cattrs",
+            mypy_cmd="{mypy} {paths}",
+            pyright_cmd="{pyright} {paths}",
+            paths=["src", "tests", "bench"],
+            deps=["attrs", "hypothesis", "immutables", "pytest", "pytest-benchmark"],
+            min_python_version=(3, 10),
         ),
     ]
     assert len(projects) == len({p.name for p in projects})
