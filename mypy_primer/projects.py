@@ -73,6 +73,7 @@ def get_projects() -> list[Project]:
                 "pytest",
                 "types-psutil",
                 "types-setuptools",
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
                 "filelock",
                 "tomli",
                 "mypy-extensions",
@@ -534,7 +535,11 @@ def get_projects() -> list[Project]:
             mypy_cmd="{mypy} {paths} --ignore-missing-imports",
             pyright_cmd="{pyright} {paths}",
             paths=["aioredis"],
-            deps=["async-timeout"],
+            deps=[
+                "async-timeout",
+                "types-setuptools",
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
+            ],
             cost={"mypy": 14, "ty": 1},
         ),
         Project(
@@ -551,7 +556,16 @@ def get_projects() -> list[Project]:
             mypy_cmd="{mypy} {paths}",
             pyright_cmd="{pyright} {paths}",
             paths=["yarl", "tests"],
-            deps=["idna", "multidict", "propcache", "pytest", "hypothesis", "pytest-codspeed"],
+            deps=[
+                "idna",
+                "multidict",
+                "propcache",
+                "pytest",
+                "hypothesis",
+                "pytest-codspeed",
+                "types-setuptools",
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
+            ],
             expected_success=("mypy",),
             cost={"mypy": 25, "ty": 1},
         ),
@@ -1020,6 +1034,7 @@ def get_projects() -> list[Project]:
                 "attrs",
                 "types-six",
                 "types-setuptools",
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
                 "types-docutils",
                 "types-PyYAML",
                 "types-protobuf",
@@ -1227,6 +1242,10 @@ def get_projects() -> list[Project]:
             mypy_cmd="{mypy} {paths}",
             pyright_cmd="{pyright} {paths}",
             paths=["src"],
+            deps=[
+                "types-setuptools",
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
+            ],
             cost={"pyright": 45, "mypy": 36, "ty": 4},
         ),
         Project(
@@ -1639,7 +1658,11 @@ def get_projects() -> list[Project]:
             mypy_cmd="{mypy} {paths} --platform win32",
             pyright_cmd="{pyright} {paths}",
             paths=["comtypes"],
-            deps=["numpy"],
+            deps=[
+                "numpy",
+                "types-setuptools",
+                "setuptools>=83",  # For distutils --> setuptools._distutils alias
+            ],
             cost={"mypy": 34, "ty": 1},
         ),
         Project(
