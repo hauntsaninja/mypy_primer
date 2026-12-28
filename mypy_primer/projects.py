@@ -2079,7 +2079,6 @@ def get_projects() -> list[Project]:
             location="https://github.com/jorenham/optype",
             mypy_cmd="{mypy} {paths}",
             pyright_cmd="{pyright} {paths}",
-            pyrefly_cmd="{pyrefly} check {paths}",
             paths=["."],
             deps=["beartype", "numpy", "numpy-typing-compat", "pytest"],
             expected_success=("mypy", "pyrefly", "ty"),
