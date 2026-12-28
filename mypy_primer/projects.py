@@ -2075,6 +2075,16 @@ def get_projects() -> list[Project]:
             deps=["attrs", "hypothesis", "immutables", "pytest", "pytest-benchmark"],
             min_python_version=(3, 10),
         ),
+        Project(
+            location="https://github.com/jorenham/optype",
+            mypy_cmd="{mypy} {paths}",
+            pyright_cmd="{pyright} {paths}",
+            pyrefly_cmd="{pyrefly} check {paths}",
+            paths=["."],
+            deps=["beartype", "numpy", "numpy-typing-compat", "pytest", "typing-extensions"],
+            expected_success=("mypy", "pyrefly"),
+            min_python_version=(3, 12),
+        ),
     ]
     assert len(projects) == len({p.name for p in projects})
     for p in projects:
