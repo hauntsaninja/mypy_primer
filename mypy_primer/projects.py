@@ -1826,7 +1826,7 @@ def get_projects() -> list[Project]:
         ),
         Project(
             location="https://github.com/hydpy-dev/hydpy",
-            mypy_cmd="{mypy} {paths}",
+            mypy_cmd="{mypy} {paths} --config-file= --exclude HydPy-H-Lahn",
             pyright_cmd="{pyright} {paths}",
             paths=["hydpy"],
             deps=[
