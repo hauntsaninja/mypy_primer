@@ -2081,7 +2081,7 @@ def get_projects() -> list[Project]:
             pyright_cmd="{pyright} {paths}",
             pyrefly_cmd="{pyrefly} check {paths}",
             paths=["."],
-            deps=["beartype", "numpy", "numpy-typing-compat", "pytest", "typing-extensions"],
+            deps=["beartype", "numpy", "numpy-typing-compat", "pytest"],
             expected_success=("mypy", "pyrefly", "ty"),
             min_python_version=(3, 12),
         ),
